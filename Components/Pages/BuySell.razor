@@ -66,6 +66,9 @@
             <ul class="offers">
                 @foreach (var offer in FilteredOffers)
                 {
+                    var tradeCount = Trades.Where(x => x.TradePeerNodeAddress == offer.OwnerNodeAddress).Count();
+                    var hashAsInt = BitConverter.ToInt32(System.Security.Cryptography.SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(offer.OwnerNodeAddress)));
+
                     <li class="offer">
                         <a class="offer-link" href=@($"buysell/offer?OfferId={offer.Id}&title=Offer")>
                             <div class="offer-top">
@@ -121,16 +124,29 @@
                                         }
                                     }
                             </div>
-                            <div class="deposit-container">
-                                @if (offer.BuyerSecurityDepositPct == 0)
-                                {
-                                    <img class="no-deposit-img" src="icons/coin-slash.svg" />
-                                    <p>No deposit offer</p>
-                                }
-                                else
-                                {
-                                    <p>Deposit XMR: @Math.Round(offer.GetTakerDepositAmount().ToMonero(), 6) (@Math.Round(offer.GetTakerDepositPercent() * 100f)%)</p>
-                                }
+                            <div class="bottom-container">
+                                <div class="deposit-container">
+                                    @if (offer.BuyerSecurityDepositPct == 0)
+                                    {
+                                        <img class="no-deposit-img" src="icons/coin-slash.svg" />
+                                        <p>No deposit offer</p>
+                                    }
+                                    else
+                                    {
+                                        <p>Deposit XMR: @Math.Round(offer.GetTakerDepositAmount().ToMonero(), 6) (@Math.Round(offer.GetTakerDepositPercent() * 100f)%)</p>
+                                    }
+                                </div>
+                                <div class="avatar-container">
+                                    <img class="avatar"
+                                         src=@($"/img/avatars/avatar_{new Random(hashAsInt).Next(15)}.png")
+                                         style=@($"background-color:#{new Random(hashAsInt).Next(16777215).ToString("x")}") />
+                                    @if (tradeCount > 0)
+                                    {
+                                        <div class="trade-count">
+                                            @tradeCount
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         </a>
                     </li>

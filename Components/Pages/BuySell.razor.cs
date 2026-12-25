@@ -6,12 +6,15 @@ using Manta.Models;
 using Manta.Singletons;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using System.Diagnostics;
 using System.Globalization;
 
 namespace Manta.Components.Pages;
 
 public partial class BuySell : ComponentBase, IDisposable
 {
+    [Inject]
+    public IHavenoTradeService TradeService { get; set; } = default!;
     [Inject]
     public IHavenoPaymentAccountService PaymentAccountService { get; set; } = default!;
     [Inject]
@@ -27,6 +30,7 @@ public partial class BuySell : ComponentBase, IDisposable
 
     public List<OfferInfo> FilteredOffers { get { return FilterOffers(Offers); } }
     public List<OfferInfo> Offers { get; set; } = [];
+    public List<TradeInfo> Trades { get; set; } = [];
 
     public bool IsFetching { get; set; }
 
@@ -194,54 +198,42 @@ public partial class BuySell : ComponentBase, IDisposable
 
     protected override async Task OnInitializedAsync()
     {
-        while (true)
+        Trades = await TradeService.GetTradesAsync(Category.Closed);
+
+        var paymentMethods = await PaymentAccountService.GetPaymentMethodsAsync();
+        var filteredPaymentMethodIds = paymentMethods
+            .Select(x => x.Id);
+
+        TraditionalPaymentMethods = PaymentMethodsHelper.PaymentMethodsDictionary
+            .Where(x => filteredPaymentMethodIds.Contains(x.Key)).ToDictionary();
+
+        var cryptoPaymentMethods = await PaymentAccountService.GetCryptoCurrencyPaymentMethodsAsync();
+
+        var filteredCryptoPaymentMethodIds = cryptoPaymentMethods
+            .Select(x => x.Id);
+
+        CryptoPaymentMethods = PaymentMethodsHelper.PaymentMethodsDictionary
+            .Where(x => filteredCryptoPaymentMethodIds.Contains(x.Key)).ToDictionary();
+
+        PreferredCurrency = AppPreferences.Get<Currency>(AppPreferences.PreferredCurrency).ToString();
+        PreferredCurrencyFormat = CurrencyCultureInfo.GetFormatForCurrency((Currency)Enum.Parse(typeof(Currency), PreferredCurrency))!;
+
+        try
         {
-            try
-            {
-                var paymentMethods = await PaymentAccountService.GetPaymentMethodsAsync();
-                var filteredPaymentMethodIds = paymentMethods
-                    .Select(x => x.Id);
-
-                TraditionalPaymentMethods = PaymentMethodsHelper.PaymentMethodsDictionary
-                    .Where(x => filteredPaymentMethodIds.Contains(x.Key)).ToDictionary();
-
-                var cryptoPaymentMethods = await PaymentAccountService.GetCryptoCurrencyPaymentMethodsAsync();
-
-                var filteredCryptoPaymentMethodIds = cryptoPaymentMethods
-                    .Select(x => x.Id);
-
-                CryptoPaymentMethods = PaymentMethodsHelper.PaymentMethodsDictionary
-                    .Where(x => filteredCryptoPaymentMethodIds.Contains(x.Key)).ToDictionary();
-
-                PreferredCurrency = AppPreferences.Get<Currency>(AppPreferences.PreferredCurrency).ToString();
-                PreferredCurrencyFormat = CurrencyCultureInfo.GetFormatForCurrency((Currency)Enum.Parse(typeof(Currency), PreferredCurrency))!;
-
-                try
-                {
-                    // If there is no price data for this currency then fallback to USD
-                    CurrentMarketPrice = BalanceSingleton.MarketPriceInfoDictionary[PreferredCurrency].ToString("0.00");
-                }
-                catch (KeyNotFoundException)
-                {
-                    CurrentMarketPrice = BalanceSingleton.MarketPriceInfoDictionary[CurrencyCultureInfo.FallbackCurrency].ToString("0.00");
-                    PreferredCurrency = CurrencyCultureInfo.FallbackCurrency;
-                    PreferredCurrencyFormat = CurrencyCultureInfo.GetFormatForCurrency((Currency)Enum.Parse(typeof(Currency), PreferredCurrency))!;
-                }
-
-                VisiblePaymentMethods = TraditionalPaymentMethods;
-                VisibleCurrencyCodes = TraditionalCurrencyCodes;
-
-                OfferFetchTask = Task.Run(FetchOffersAsync);
-
-                break;
-            }
-            catch
-            {
-
-            }
-
-            await Task.Delay(5_000);
+            // If there is no price data for this currency then fallback to USD
+            CurrentMarketPrice = BalanceSingleton.MarketPriceInfoDictionary[PreferredCurrency].ToString("0.00");
         }
+        catch (KeyNotFoundException)
+        {
+            CurrentMarketPrice = BalanceSingleton.MarketPriceInfoDictionary[CurrencyCultureInfo.FallbackCurrency].ToString("0.00");
+            PreferredCurrency = CurrencyCultureInfo.FallbackCurrency;
+            PreferredCurrencyFormat = CurrencyCultureInfo.GetFormatForCurrency((Currency)Enum.Parse(typeof(Currency), PreferredCurrency))!;
+        }
+
+        VisiblePaymentMethods = TraditionalPaymentMethods;
+        VisibleCurrencyCodes = TraditionalCurrencyCodes;
+
+        OfferFetchTask = Task.Run(FetchOffersAsync);
 
         OfferPaymentType = AppPreferences.Get<int?>(AppPreferences.OfferPaymentType) ?? 0;
         IsToggled = AppPreferences.Get<bool?>(AppPreferences.IsToggled) ?? false;

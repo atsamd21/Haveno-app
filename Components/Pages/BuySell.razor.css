@@ -165,13 +165,41 @@
   margin-left: 10px;
 }
 
-.deposit-container {
+.bottom-container {
+  display: flex;
+  justify-content: space-between;
+}
+.bottom-container .deposit-container {
   display: flex;
   align-items: center;
   margin-top: 8px;
 }
-.deposit-container .no-deposit-img {
+.bottom-container .deposit-container .no-deposit-img {
   filter: invert(1);
   height: 14px;
   margin-right: 6px;
+}
+.bottom-container .avatar-container {
+  position: relative;
+  width: fit-content;
+  pointer-events: none;
+}
+.bottom-container .avatar-container .avatar {
+  height: 30px;
+  border-radius: 100%;
+  border: 2px solid #343434;
+}
+.bottom-container .avatar-container .trade-count {
+  position: absolute;
+  background-color: #f00;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  color: #fff;
+  top: -5px;
+  right: -5px;
+  font-size: 10px;
 }

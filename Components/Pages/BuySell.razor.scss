@@ -199,14 +199,46 @@
     
 }
 
-.deposit-container {
+.bottom-container {
     display: flex;
-    align-items: center;
-    margin-top: 8px;
+    justify-content: space-between;
 
-    .no-deposit-img {
-        filter: invert(1);
-        height: 14px;
-        margin-right: 6px;
+    .deposit-container {
+        display: flex;
+        align-items: center;
+        margin-top: 8px;
+
+        .no-deposit-img {
+            filter: invert(1);
+            height: 14px;
+            margin-right: 6px;
+        }
+    }
+
+    .avatar-container {
+        position: relative;
+        width: fit-content;
+        pointer-events: none;
+
+        .avatar {
+            height: 30px;
+            border-radius: 100%;
+            border: 2px solid #343434;
+        }
+
+        .trade-count {
+            position: absolute;
+            background-color: #f00;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            color: #fff;
+            top: -5px;
+            right: -5px;
+            font-size: 10px;
+        }
     }
 }
