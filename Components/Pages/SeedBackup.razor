@@ -10,8 +10,7 @@
         @switch (Step)
         {
             case 0:
-                <p>Please write down your recovery phrase.</p>
-                <br />
+                <p class="instruction-text">Please write down your recovery phrase.</p>
 
                 for (int i = 0; i < SeedWords.Count; i++)
                 {
@@ -24,8 +23,7 @@
                 <button class="button-green" @onclick="() => Step = 1">Next</button>
                 break;
             case 1:
-                <p>Please confirm that you have written down your recovery phrase by filling in the five blank fields.</p>
-                <br />
+                <p class="instruction-text">Please confirm that you have written down your recovery phrase by filling in the five blank fields.</p>
 
                 for (int i = 0; i < RemovedSeedWords.Count; i++)
                 {
