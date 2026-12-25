@@ -33,7 +33,7 @@ public class TradeStatisticsSingleton
                 OnTradeStatisticsFetch?.Invoke(true);
 
                 using var scope = _serviceProvider.CreateScope();
-                var tradeStatisticsService = _serviceProvider.GetRequiredService<IHavenoTradeStatisticsService>();
+                var tradeStatisticsService = scope.ServiceProvider.GetRequiredService<IHavenoTradeStatisticsService>();
 
                 // Really should be a way to fetch stats after a certain date
                 TradeStatistics = await tradeStatisticsService.GetTradeStatisticsAsync(cancellationToken: _cancellationTokenSource.Token);

@@ -29,7 +29,7 @@ public class DaemonInfoSingleton
                 OnDaemonInfoFetch?.Invoke(true);
 
                 using var scope = _serviceProvider.CreateScope();
-                var xmrNodeService = _serviceProvider.GetRequiredService<IHavenoXmrNodeService>();
+                var xmrNodeService = scope.ServiceProvider.GetRequiredService<IHavenoXmrNodeService>();
 
                 IsXmrNodeOnline = await xmrNodeService.IsXmrNodeOnlineAsync();
 

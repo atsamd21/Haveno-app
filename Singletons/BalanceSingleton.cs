@@ -70,8 +70,8 @@ public class BalanceSingleton
                 OnBalanceFetch?.Invoke(true);
 
                 using var scope = _serviceProvider.CreateScope();
-                var walletService = _serviceProvider.GetRequiredService<IHavenoWalletService>();
-                var priceService = _serviceProvider.GetRequiredService<IHavenoPriceService>();
+                var walletService = scope.ServiceProvider.GetRequiredService<IHavenoWalletService>();
+                var priceService = scope.ServiceProvider.GetRequiredService<IHavenoPriceService>();
 
                 var balances = await walletService.GetBalancesAsync();
                 var primaryAddress = await walletService.GetXmrPrimaryAddressAsync();
