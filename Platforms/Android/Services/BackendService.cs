@@ -103,7 +103,7 @@ public class BackendService : Service
             case "ACTION_STOP_BACKEND":
                 ShowNotification();
                 StopBackend();
-                break;
+                return StartCommandResult.NotSticky;
             case "ACTION_START_BACKEND":
                 {
                     // TODO If running cancel
