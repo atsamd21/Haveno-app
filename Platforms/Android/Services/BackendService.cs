@@ -9,8 +9,7 @@ using System.Text;
 
 namespace Manta.Services;
 
-[Service(Name = $"{AppConstants.ApplicationId}.BackendService", Enabled = true, Exported = false, Permission = "android.permission.BIND_VPN_SERVICE", ForegroundServiceType = Android.Content.PM.ForegroundService.TypeDataSync)]
-[IntentFilter([$"{AppConstants.ApplicationId}.ACTION_START_BACKEND", $"{AppConstants.ApplicationId}.ACTION_STOP_BACKEND"])]
+[Register(AppConstants.ApplicationId + ".BackendService")]
 public class BackendService : Service
 {
     private readonly string _notificationChannelId = "BackendServiceChannel";
@@ -71,7 +70,14 @@ public class BackendService : Service
 
         _notificationBuilder.MActions?.Clear();
 
-        StartForeground(1, _notificationBuilder.Build());
+        if (OperatingSystem.IsAndroidVersionAtLeast(34))
+        {
+            StartForeground(1, _notificationBuilder.Build(), Android.Content.PM.ForegroundService.TypeSpecialUse);
+        }
+        else
+        {
+            StartForeground(1, _notificationBuilder.Build());
+        }
     }
 
     public override void OnCreate()
@@ -244,7 +250,7 @@ public class BackendService : Service
                     logLevel, 
                     "--maxMemory=1200", 
                     "--disableRateLimits=true", 
-                    $"--baseCurrencyNetwork={AppConstants.Network}", 
+                    $"--baseCurrencyNetwork={AppConstants.Network}",
                     "--ignoreLocalXmrNode=true", 
                     "--useDevPrivilegeKeys=false", 
                     "--nodePort=9999", 
