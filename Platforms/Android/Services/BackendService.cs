@@ -152,6 +152,19 @@ public class BackendService : Service
         var havenoDaemonService = serviceProvider.GetRequiredService<IHavenoDaemonService>();
         var daemonPath = havenoDaemonService.GetDaemonPath();
 
+        try
+        {
+            using var process = new Java.Lang.ProcessBuilder()
+                .Command("pkill", "-x", "tor")!
+                .Start();
+
+            process!.WaitFor();
+        }
+        catch
+        {
+
+        }
+
         var useHavenoTor = AppPreferences.Get<bool>(AppPreferences.UseHavenoTor);
         if (!useHavenoTor)
         {
@@ -216,6 +229,7 @@ public class BackendService : Service
                 }
                 catch (Exception e)
                 {
+                    Android.Util.Log.Error("haveno", e.ToString());
                     UpdateException(e);
                     StopBackend();
                     throw;
@@ -280,6 +294,7 @@ public class BackendService : Service
             }
             catch (Exception e)
             {
+                Android.Util.Log.Error("haveno", e.ToString());
                 UpdateException(e);
                 StopBackend();
                 throw;
