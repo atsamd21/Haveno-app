@@ -25,15 +25,15 @@
 }
 
 .loader {
-    width: 16px;
-    height: 16px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     display: inline-block;
-    border-top: 3px solid #666666;
-    border-right: 3px solid transparent;
+    border-top: 2px solid #666666;
+    border-right: 2px solid transparent;
     box-sizing: border-box;
     animation: spin 1s linear infinite;
-    margin-right: 10px;
+    margin-right: 8px;
 }
 
 @keyframes spin {
@@ -42,13 +42,28 @@
     }
 }
 
+.init-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
 .loader-text-container {
     display: flex;
-    margin-bottom: 10px;
+    margin-top: 12px;
+    align-items: center;
 }
 
 .init-text-top {
     margin-bottom: 10px;
+    text-align: center;
+    margin: auto;
+}
+
+.init-text {
+    text-align: center;
+    margin: auto;
 }
 
 button {
