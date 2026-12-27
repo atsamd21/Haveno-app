@@ -3,7 +3,6 @@
   align-items: center;
 }
 .toggle-main .toggle-wrapper {
-  /*border: 2px solid #fff;*/
   border-radius: 20px;
   height: 24px;
   font: inherit;
@@ -20,6 +19,9 @@
   border-radius: 20px;
   position: absolute;
   transition: left 0.15s;
+}
+.toggle-main .active-wrapper {
+  background-color: #0CB952;
 }
 .toggle-main p {
   margin-left: 10px;

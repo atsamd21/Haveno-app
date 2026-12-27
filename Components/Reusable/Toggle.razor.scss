@@ -3,7 +3,6 @@
     align-items: center;
 
     .toggle-wrapper {
-        /*border: 2px solid #fff;*/
         border-radius: 20px;
         height: 24px;
         font: inherit;
@@ -21,6 +20,10 @@
             position: absolute;
             transition: left 0.15s;
         }
+    }
+
+    .active-wrapper {
+        background-color: #0CB952;
     }
 
     p {

@@ -1,5 +1,5 @@
 ﻿<div class="@(Disabled ? "toggle-main disabled" : "toggle-main")">
-    <div class="toggle-wrapper" @onclick="@(async (e) => { if (Disabled) return; IsToggled = !IsToggled; await OnToggledChanged.InvokeAsync(IsToggled); })">
+    <div class=@(IsToggled ? "toggle-wrapper active-wrapper" : "toggle-wrapper") @onclick="@(async (e) => { if (Disabled) return; IsToggled = !IsToggled; await OnToggledChanged.InvokeAsync(IsToggled); })">
         <div class=@(IsToggled ? "toggle active" : "toggle inactive")></div>
     </div>
     @if (!string.IsNullOrEmpty(Text))
