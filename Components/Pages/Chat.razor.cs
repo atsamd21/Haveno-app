@@ -127,6 +127,9 @@ public partial class Chat : ComponentBase, IDisposable
 
     public async void HandleChatMessage(ChatMessage chatMessage)
     {
+        if (chatMessage.TradeId != TradeId)
+            return;
+
         await InvokeAsync(() => { 
             Messages.Add(chatMessage);
             StateHasChanged();

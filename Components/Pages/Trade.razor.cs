@@ -170,6 +170,9 @@ public partial class Trade : ComponentBase, IDisposable
     // Daemon does not send notif when seller has marked payment as received?
     public async void HandleTradeUpdate(TradeInfo tradeInfo)
     {
+        if (tradeInfo.TradeId != TradeInfo.TradeId)
+            return;
+
         await InvokeAsync(() => {
             try
             {
